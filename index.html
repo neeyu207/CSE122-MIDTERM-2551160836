@@ -1,34 +1,165 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="vi">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Bean &amp; Brew</title>
-    <link rel="stylesheet" href="assets/vendor/bootstrap/bootstrap.min.css">
-    <link rel="stylesheet" href="css/style.css">
-</head>
-<body>
-    <header id="home">
-        <!-- TODO: Logo, navigation và số lượng trong giỏ -->
+    <link rel="stylesheet" href="assets/vendor/bootstrap/bootstrap.min.css" />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header id="home" class ="site-header">
+      <!-- TODO: Logo, navigation và số lượng trong giỏ -->
+       <nav class="navbar navbar-expand-md">
+            <div class="container">
+                <a class="navbar-brand" href="#home">
+                    <img src="assets/images/logo.png" alt="Logo Bean &amp; Brew" height="40">
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Mở menu">
+                <span class="navbar-toggler-icon"></span>
+                </button>
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav mx-auto">
+                <li class="nav-item"><a class="nav-link active" href="#home">Trang chủ</a></li>
+                <li class="nav-item"><a class="nav-link" href="#catalog">Thực đơn</a></li>
+                <li class="nav-item"><a class="nav-link" href="#contact">Liên hệ</a></li>
+            </ul>
+            <a class="btn btn-outline-secondary cart-link" href="#cart">
+                Giỏ hàng <span class="badge rounded-pill cart-badge" id="cart-count">0</span>
+            </a>
+        </div>
+    </div>
+</nav>
     </header>
     <main>
-        <section id="hero">
-            <!-- TODO: Banner, tiêu đề, mô tả, nút liên kết -->
-        </section>
-        <section id="catalog">
-            <!-- TODO: 3 cards theo mockup.png -->
-        </section>
-        <section id="cart">
-            <!-- TODO: Bảng giỏ hàng, tổng tiền và nút thao tác -->
-        </section>
-        <section id="checkout">
-            <!-- TODO: Form thông tin khách hàng -->
-        </section>
+    <section id="hero" class="hero">
+        <!-- TODO: Banner, tiêu đề, mô tả, nút liên kết -->
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h1>Trải nghiệm hương vị cà phê đích thực</h1>
+                    <p>Cà phê nguyên chất, đồ uống đặc sắc và không gian ấm cúng.</p>
+                    <a class="btn btn-brand" href="#catalog">Khám phá thực đơn</a>
+                </div>
+            </div>
+        </div>
+    </section>
+      <section id="catalog">
+        <!-- TODO: 3 cards theo mockup.png -->
+        <div class="container py-5">
+          <h2 class="text-center mb-4">Thực đơn nổi bật</h2>
+          <div class="row g-4">
+          <div class="col-md-4">
+            <div class="card h-100 product-card" data-name="Cà phê sữa đá" data-price="35000">
+            <img src="assets/images/item-01.jpg" class="card-img-top" alt="Cà phê sữa đá">
+            <div class="card-body">
+              <h3 class="h5">Cà phê sữa đá</h3>
+              <p>Đậm đà, thơm ngon, đúng vị Việt.</p>
+              <p class="price">35.000 đ</p>
+              <button type="button" class="btn btn-brand w-100 add-to-cart">+ Thêm vào giỏ</button>
+            </div>
+            </div>
+          </div>
+        <div class="col-md-4">
+          <div class="card h-100 product-card" data-name="Matcha Latte" data-price="55000">
+            <img src="assets/images/item-02.jpg" class="card-img-top" alt="Matcha Latte">
+            <div class="card-body">
+              <h3 class="h5">Matcha Latte</h3>
+              <p>Vị trà xanh thanh mát, béo nhẹ.</p>
+              <p class="price">55.000 đ</p>
+              <button type="button" class="btn btn-brand w-100 add-to-cart">+ Thêm vào giỏ</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card h-100 product-card" data-name="Bánh Tiramisu" data-price="65000">
+            <img src="assets/images/item-03.jpg" class="card-img-top" alt="Bánh Tiramisu">
+            <div class="card-body">
+              <h3 class="h5">Bánh Tiramisu</h3>
+              <p>Mềm mịn, hương vị Ý đặc trưng.</p>
+              <p class="price">65.000 đ</p>
+              <button type="button" class="btn btn-brand w-100 add-to-cart">+ Thêm vào giỏ</button>
+            </div>
+          </div>
+        </div>
+        </div>
+      </div>
+      </section>
+      <div class = "box">
+      <div class = "container">
+      <div class = "row g-3 align-items-start">
+      <section id="cart" class="col-lg-8">
+        <!-- TODO: Bảng giỏ hàng, tổng tiền và nút thao tác -->
+        <div class="container py-4">
+          <h2 class="h5">Giỏ hàng của bạn</h2>
+          <div class="table-responsive">
+            <table class="table align-middle">
+              <thead class="table-light">
+            <tr>
+              <th>Món</th>
+              <th>Đơn giá</th>
+              <th>Số lượng</th>
+              <th>Thành tiền</th>
+              <th>Thao tác</th>
+          </tr>
+        </thead>
+        <tbody id="cart-items"></tbody>
+      </table>
+    </div>
+    <button type="button" class="btn btn-outline-secondary btn-sm" id="clear-cart">Xóa giỏ hàng</button>
+    <p class="h5 text-end">Tổng tiền: <span id="cart-total">0 đ</span></p>
+  </div>
+      </section>
+      <section id="checkout" class ="col-lg-4">
+        <div class="container py-4">
+          <h2 class="h5">Thông tin đặt hàng</h2>
+          <form id="checkout-form" novalidate>
+            <div class="mb-3">
+              <label for="full-name" class="form-label">Họ và tên *</label>
+              <input type="text" class="form-control" id="full-name" required>
+              <div class="invalid-feedback">Vui lòng nhập họ và tên.</div>
+            </div>
+            <div class="mb-3">
+              <label for="email" class="form-label">Email *</label>
+              <input type="email" class="form-control" id="email" required>
+              <div class="invalid-feedback">Vui lòng nhập email hợp lệ.</div>
+            </div>
+            <div class="mb-3">
+              <label for="phone" class="form-label">Số điện thoại *</label>
+              <input type="tel" class="form-control" id="phone" required>
+              <div class="invalid-feedback">Số điện thoại phải gồm 10 chữ số.</div>
+            </div>
+            <button type="submit" class="btn btn-brand w-100">Đặt hàng</button>
+            <div id="form-message" class="mt-3"></div>
+          </form>
+        </div>
+      </section>
+    </div>
+    </div>
+  </div>
     </main>
-    <footer id="contact">
-        <!-- TODO: Thương hiệu, liên hệ, CSE122 -->
-    </footer>
+    <footer class="site-footer pt-4 pb-3" id="contact">
+      <!-- TODO: Thương hiệu, liên hệ, CSE122 -->
+    <div class="container">
+      <div class="row g-3">
+        <div class="col-md-6">
+          <h2 class="h6">Bean &amp; Brew</h2>
+          <p>Cà phê nguyên chất, đồ uống đặc sắc và không gian ấm cúng.</p>
+        </div>
+        <div class="col-md-4">
+          <h2 class="h6">Liên kết nhanh</h2>
+          <a href="#home">Trang chủ</a> · <a href="#catalog">Thực đơn</a> · <a href="#contact">Liên hệ</a>
+        </div>
+        <div class="col-md-2">
+          <h2 class="h6">Thông tin liên hệ</h2>
+          <p>Hà Nội, Việt Nam</p>
+        </div>
+      </div>
+      <hr>
+      <p class="text-center small mb-0">&copy; 2026 Bean &amp; Brew · CSE122 – Trường Đại học Thủy Lợi</p>
+    </div>
+  </footer>
     <script src="assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
     <script src="js/app.js"></script>
-</body>
+  </body>
 </html>
