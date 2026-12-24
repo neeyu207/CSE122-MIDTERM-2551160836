@@ -1,1 +1,74 @@
 /* Bài thi CSE122: viết CSS tại đây. */
+:root {
+  --brand: #cd6422;
+  --brand-dark: #4a2410;
+}
+html {
+  scroll-behavior: smooth;
+}
+.navbar-brand {
+  font-weight: 700;
+  color: var(--brand-dark);
+}
+.navbar .nav-link {
+  font-weight: 600;
+  margin: 0 8px;
+}
+.navbar .nav-link.active {
+  color: var(--brand);
+  border-bottom: 2px solid var(--brand);
+}
+.cart-badge {
+  background: var(--brand);
+}
+.hero {
+  min-height: 360px;
+  display: flex;
+  align-items: center;
+  color: #fff;
+  background: linear-gradient(90deg, rgba(0,0,0,.65), rgba(0,0,0,.15)), url("../assets/images/banner.jpg") center / cover;
+}
+.hero h1 {
+  font-weight: 700;
+}
+.btn-brand {
+  background: var(--brand);
+  color: #fff;
+  font-weight: 600;
+}
+.btn-brand:hover {
+  background: var(--brand-dark);
+  color: #fff;
+}
+#catalog h2 {
+  font-weight: 700;
+}
+.product-card {
+  border-radius: 12px;
+}
+.product-card img {
+  height: 180px;
+  object-fit: contain;
+  padding-top: 8px;
+}
+.price, #cart-total {
+  color: var(--brand);
+  font-weight: 700;
+}
+.order {
+  background: #dbb385;
+}
+.box {
+  background: #fff;
+  border: 1px solid #eee;
+  border-radius: 12px;
+  padding: 16px;
+}
+.site-footer {
+  background: var(--brand-dark);
+  color: #fff;
+}
+.site-footer a {
+  color: #fff;
+  text-decoration: none;
+}
